@@ -90,6 +90,7 @@ import com.neutrino.slides.core.deck.PptxCodec
 import com.neutrino.slides.core.deck.SlideDeck
 import com.neutrino.slides.core.deck.SlideElement
 import com.neutrino.slides.core.editor.SlideEditor
+import com.neutrino.slides.core.editor.SlideGeometry
 import com.neutrino.slides.core.model.SlideItem
 import com.neutrino.slides.graph
 import com.neutrino.slides.ui.PageBar
@@ -194,7 +195,8 @@ fun EditorScreen(item: SlideItem, onBack: () -> Unit) {
                 SlideCanvas(slide, shown, elementId, editable, snap.toDouble(), guides,
                     onSelect = { editor.select(it) }, onEditText = { dialog = EditorDialog.Text(it) },
                     onChange = { before, after -> editor.replace(before.id, after, if (sized(before, after)) "Resize" else "Move") },
-                    onNudge = { id, dx, dy -> editor.nudge(dx, dy, id) }, onDelete = { editor.select(it); editor.deleteElement() },
+                    onNudge = { id, dx, dy -> editor.nudge(dx, dy, id) }, onScale = { id, by -> slide.element(id)?.let { e -> e.frame?.let { editor.replace(id, e.withFrame(SlideGeometry.scale(it, by)), "Resize") } } },
+                    onDelete = { editor.select(it); editor.deleteElement() },
                     modifier = Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainer).padding(12.dp))
 
                 if (editable) FormatBar(editor, slide.element(elementId)) { dialog = it }

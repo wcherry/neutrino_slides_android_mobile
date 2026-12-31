@@ -66,7 +66,7 @@ private val ACCENT = Color(0xFF2563EB)
 @Composable
 fun SlideCanvas(
     slide: Slide, deck: SlideDeck, selectedId: String?, editable: Boolean, snapStep: Double, showGuides: Boolean,
-    onSelect: (String?) -> Unit, onEditText: (String) -> Unit, onChange: (before: SlideElement, after: SlideElement) -> Unit, onNudge: (id: String, dx: Double, dy: Double) -> Unit, onDelete: (String) -> Unit,
+    onSelect: (String?) -> Unit, onEditText: (String) -> Unit, onChange: (before: SlideElement, after: SlideElement) -> Unit, onNudge: (id: String, dx: Double, dy: Double) -> Unit, onScale: (id: String, by: Double) -> Unit, onDelete: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var draft by remember(slide) { mutableStateOf<SlideElement?>(null) }
@@ -147,6 +147,9 @@ fun SlideCanvas(
                     }
                     if (editable) customActions = listOf("Move left" to (-2.5 to 0.0), "Move right" to (2.5 to 0.0), "Move up" to (0.0 to -2.5), "Move down" to (0.0 to 2.5))
                         .map { (name, by) -> CustomAccessibilityAction(name) { onNudge(element.id, by.first, by.second); true } } +
+                        (if (element.isLine) emptyList() else listOf(
+                            CustomAccessibilityAction("Make larger") { onScale(element.id, 1.1); true },
+                            CustomAccessibilityAction("Make smaller") { onScale(element.id, 1 / 1.1); true })) +
                         CustomAccessibilityAction("Delete") { onDelete(element.id); true }
                 })
             }
