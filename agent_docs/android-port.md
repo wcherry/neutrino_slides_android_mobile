@@ -44,6 +44,8 @@ kept), the preview picture in Drive, pinch zoom, live editing with other people.
   restart, and the read-only offline copy.
 - The same deck opened and edited in the web app, then reopened here with those edits.
 
+**Release build:** the minified app, on the emulator against a local server, registered, made its key, then made a presentation and saved it.
+
 **Not verified:** a physical phone, a real TV or projector, TalkBack by ear, app lock with
 biometrics, links (they need `assetlinks.json` served), two devices saving at once through the UI
 (tested in `:core`), a very large deck.
