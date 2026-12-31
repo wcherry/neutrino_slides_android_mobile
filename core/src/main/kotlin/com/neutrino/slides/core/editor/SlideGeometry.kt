@@ -24,6 +24,13 @@ object SlideGeometry {
 
     fun snap(value: Double, step: Double) = if (step > 0) floor(value / step + 0.5) * step else value
 
+    /** Larger or smaller about its middle, in the shape it has. */
+    fun scale(frame: SlideFrame, by: Double): SlideFrame {
+        val w = (frame.w * by).coerceIn(MINIMUM_SIZE, 100.0)
+        val h = (frame.h * by).coerceIn(MINIMUM_SIZE, 100.0)
+        return SlideFrame(frame.midX - w / 2, frame.midY - h / 2, w, h).clampedToCanvas()
+    }
+
     fun drag(frame: SlideFrame, dx: Double, dy: Double, step: Double): SlideFrame {
         val moved = frame.offset(dx, dy)
         return moved.copy(x = snap(moved.x, step), y = snap(moved.y, step)).clampedToCanvas()

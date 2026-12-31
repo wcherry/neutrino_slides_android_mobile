@@ -69,7 +69,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -154,7 +156,7 @@ private fun FullScreen(deck: SlideDeck, index: Int, go: (Int) -> Unit, onClose: 
                 if (deck.slides[index].notes.isNotBlank()) IconButton(onClick = { notes = !notes }, Modifier.background(SHADE, MaterialTheme.shapes.extraLarge)) {
                     Icon(Icons.AutoMirrored.Filled.Notes, if (notes) "Hide speaker notes" else "Show speaker notes")
                 }
-                Text("${index + 1} / ${deck.slides.size}", Modifier.padding(start = 8.dp).background(SHADE, MaterialTheme.shapes.small).padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelLarge)
+                Text("${index + 1} / ${deck.slides.size}", Modifier.semantics { contentDescription = "Slide ${index + 1} of ${deck.slides.size}"; liveRegion = LiveRegionMode.Polite }.padding(start = 8.dp).background(SHADE, MaterialTheme.shapes.small).padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelLarge)
             }
             Spacer(Modifier.weight(1f))
             if (notes && deck.slides[index].notes.isNotBlank()) Text(deck.slides[index].notes,

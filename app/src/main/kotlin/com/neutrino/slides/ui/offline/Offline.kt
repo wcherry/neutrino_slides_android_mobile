@@ -20,14 +20,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.neutrino.shared.android.ui.linesUnlessLarge
 import com.neutrino.slides.Route
+import com.neutrino.slides.core.deck.PptxCodec
 import com.neutrino.slides.graph
 import com.neutrino.slides.ui.FormRow
 import com.neutrino.slides.ui.FormSection
 import com.neutrino.slides.ui.PageBar
 import com.neutrino.slides.ui.formatBytes
 import com.neutrino.slides.ui.formatDateTime
-import com.neutrino.slides.core.deck.PptxCodec
 import java.time.Instant
 
 /**
@@ -48,7 +49,7 @@ fun OfflineScreen() {
                 entries.forEach { e ->
                     FormRow(onClick = { graph.router.push(Route.Editor(e.info.asItem())) }) {
                         Column(Modifier.weight(1f)) {
-                            Text(PptxCodec.strippingExtension(e.name), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(PptxCodec.strippingExtension(e.name), maxLines = linesUnlessLarge(), overflow = TextOverflow.Ellipsis)
                             Text("Saved ${formatDateTime(Instant.ofEpochMilli(e.storedAt))}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         IconButton(onClick = { graph.offline.remove(e.id) }) { Icon(Icons.Filled.Delete, "Remove") }
